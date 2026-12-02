@@ -95,9 +95,12 @@ uv run --python 3.12 \
   --with beautifulsoup4 \
   python -c "import pandas, openpyxl, pypdf, PIL, requests, bs4; print('  Core Python libraries cached OK')"
 
-WORKSHOP_DIR="$HOME/Desktop/ai-workshop"
+WORKSHOP_DIR="$HOME/ai-workshop"
 mkdir -p "$WORKSHOP_DIR"
-echo -e "  ${GREEN}Workspace ready:${NC} $WORKSHOP_DIR"
+if [ -d "$HOME/Desktop" ] && [ ! -e "$HOME/Desktop/ai-workshop" ]; then
+  ln -s "$WORKSHOP_DIR" "$HOME/Desktop/ai-workshop"
+fi
+echo -e "  ${GREEN}Workspace ready:${NC} $WORKSHOP_DIR (also linked on Desktop)"
 
 # ==============================================================================
 # Pre-Flight Verification
@@ -149,8 +152,11 @@ echo -e "${BOLD}${CYAN}=====================================================${NC
 
 if [ "$ALL_OK" = true ]; then
   echo -e "\n${GREEN}${BOLD}🎉 ALL READY FOR THE WORKSHOP!${NC}"
-  echo -e "Please take a screenshot of this summary and send it to the organizer."
-  echo -e "${YELLOW}Note: Close and reopen Terminal once before running 'opencode'.${NC}\n"
+  echo -e "Next: run ${BOLD}cd ~/ai-workshop && opencode${NC}"
+  if [ "$OS_LABEL" = "Linux" ]; then
+    echo -e "${YELLOW}Linux tip: Press Ctrl + Shift + V (or Right-Click -> Paste) to paste your API key into OpenCode.${NC}"
+  fi
+  echo ""
 else
   echo -e "\n${RED}${BOLD}⚠️  Some checks failed.${NC} Please screenshot this output and share it with the organizer.\n"
   exit 1

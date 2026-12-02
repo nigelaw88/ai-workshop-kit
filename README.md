@@ -16,12 +16,11 @@ A zero-Admin, zero-Xcode setup kit for mixed personal and newsroom-managed lapto
 
 ### macOS & Linux
 1. Open **Terminal** (`⌘ + Space` → `Terminal` on Mac).
-2. Paste this single line and press **Enter**:
+2. Paste this single line and press **Enter** *(auto-reloads Terminal when done)*:
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/nigelaw88/ai-workshop-kit/main/setup.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/nigelaw88/ai-workshop-kit/main/setup.sh | bash && exec "$SHELL" -l
    ```
-3. Screenshot the **`PRE-FLIGHT CHECK SUMMARY`** at the end and send it to the organizer.
-4. Close and reopen Terminal once before running `opencode`.
+3. Run `cd ~/ai-workshop && opencode` *(also linked on your Desktop)*.
 
 ### Windows 10 / 11
 1. Press the **Windows key**, type **`Terminal`** *(Windows 11)* or **`Windows PowerShell`** *(Windows 10)*, and press **Enter**. *(Don't use Command Prompt.)*
@@ -29,18 +28,14 @@ A zero-Admin, zero-Xcode setup kit for mixed personal and newsroom-managed lapto
    ```powershell
    irm https://raw.githubusercontent.com/nigelaw88/ai-workshop-kit/main/setup-windows.ps1 | iex
    ```
-3. Screenshot the **`PRE-FLIGHT CHECK SUMMARY`** at the end and send it to the organizer.
-4. Close and reopen Terminal/PowerShell once before running `opencode`.
+3. Run `cd ~/ai-workshop; opencode` *(also pinned to File Explorer Quick Access & linked on your Desktop)*.
 
 ---
 
 ## Workshop Day: Starting OpenCode in the Clean Folder
 
-- **macOS & Linux:**
+- **macOS, Linux & Windows PowerShell:**
   ```bash
-  cd ~/Desktop/ai-workshop && opencode
+  cd ~/ai-workshop && opencode
   ```
-- **Windows:**
-  ```powershell
-  cd "$env:USERPROFILE\Desktop\ai-workshop"; opencode
-  ```
+  *(On older Windows PowerShell 5.1, use `;` instead of `&&`: `cd ~/ai-workshop; opencode`.)*

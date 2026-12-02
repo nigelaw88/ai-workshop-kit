@@ -156,10 +156,28 @@ Write-Host ""
 Write-Host "[5/5] Pre-caching data/PDF/image libraries & creating workspace..." -ForegroundColor White
 & uv run --python 3.12 --with pandas --with openpyxl --with pypdf --with pillow --with requests --with beautifulsoup4 python -c "import pandas, openpyxl, pypdf, PIL, requests, bs4; print('  Core Python libraries cached OK')"
 
-$DesktopDir  = [Environment]::GetFolderPath("Desktop")
-$WorkshopDir = Join-Path $DesktopDir "ai-workshop"
+# Canonical workspace in Home folder (immune to OneDrive Desktop redirection)
+$WorkshopDir = Join-Path $env:USERPROFILE "ai-workshop"
 New-Item -ItemType Directory -Force -Path $WorkshopDir | Out-Null
-Write-Host "  Workspace ready: $WorkshopDir" -ForegroundColor Green
+
+# Pin ai-workshop to File Explorer Quick Access so it is always one click away
+try {
+    $shell = New-Object -ComObject Shell.Application
+    $ns = $shell.Namespace($WorkshopDir)
+    if ($ns) { $ns.Self.InvokeVerb("pintohome") }
+} catch {}
+
+# Also create a Directory Junction on the user's real Desktop (zero Admin, works in both Explorer AND cd Desktop\ai-workshop)
+$DesktopDir = [Environment]::GetFolderPath("Desktop")
+if ($DesktopDir -and (Test-Path $DesktopDir)) {
+    $DesktopLink = Join-Path $DesktopDir "ai-workshop"
+    if (-not (Test-Path $DesktopLink)) {
+        try {
+            New-Item -ItemType Junction -Path $DesktopLink -Target $WorkshopDir | Out-Null
+        } catch {}
+    }
+}
+Write-Host "  Workspace ready: $WorkshopDir (pinned to Quick Access & linked on Desktop)" -ForegroundColor Green
 
 # ==============================================================================
 # Pre-Flight Verification
@@ -218,8 +236,7 @@ Write-Host "=====================================================" -ForegroundCo
 if ($allOk) {
     Write-Host ""
     Write-Host "ALL READY FOR THE WORKSHOP!" -ForegroundColor Green
-    Write-Host "Please take a screenshot of this summary and send it to the organizer."
-    Write-Host "Note: Close and reopen PowerShell/Terminal once before running 'opencode'." -ForegroundColor Yellow
+    Write-Host "Next: run 'cd ~/ai-workshop' then 'opencode' (also pinned in File Explorer Quick Access)."
     Write-Host ""
 } else {
     Write-Host ""
