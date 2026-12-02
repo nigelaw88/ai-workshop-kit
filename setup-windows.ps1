@@ -240,7 +240,7 @@ if ($allOk) {
     Write-Host ""
 } else {
     Write-Host ""
-    Write-Host "Some checks failed. Please screenshot this output and share it with the organizer." -ForegroundColor Red
+    Write-Host "Some checks failed. Please flag your instructor." -ForegroundColor Red
     Write-Host ""
     exit 1
 }

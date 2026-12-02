@@ -158,6 +158,6 @@ if [ "$ALL_OK" = true ]; then
   fi
   echo ""
 else
-  echo -e "\n${RED}${BOLD}⚠️  Some checks failed.${NC} Please screenshot this output and share it with the organizer.\n"
+  echo -e "\n${RED}${BOLD}⚠️  Some checks failed.${NC} Please flag your instructor.\n"
   exit 1
 fi
